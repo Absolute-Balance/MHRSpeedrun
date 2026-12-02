@@ -13200,5 +13200,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smw5x8uog"
+  },
+  {
+    "questType": "anomaly300",
+    "quest": null,
+    "exStar": "EX5",
+    "rule": "ta",
+    "monsterId": "m34",
+    "weaponId": "cb",
+    "timeMs": 358200,
+    "author": "bbarium",
+    "date": "2026-10-08",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1JdHm6dE6U",
+        "title": "【圆梦5台/MHRS/阿尔法杯/LLK区】盾斧 LV300电龙 5′58″20 TA规则"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smx5zk9pw"
   }
 ];
