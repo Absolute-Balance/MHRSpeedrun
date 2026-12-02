@@ -13221,5 +13221,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smx5zk9pw"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX2",
+    "rule": "sanyou",
+    "monsterId": "m08",
+    "weaponId": "cb",
+    "timeMs": 200990,
+    "author": "bbarium",
+    "date": "2026-09-30",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV13baR69E8M",
+        "title": "【MHRS/阿尔法杯/三区】盾斧 特别探究 大名盾蟹 三无 3分20秒"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smx5zkmwd"
   }
 ];
