@@ -13242,5 +13242,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smx5zkmwd"
+  },
+  {
+    "questType": "raging",
+    "quest": "q09",
+    "exStar": null,
+    "rule": "sanyou",
+    "monsterId": "m25",
+    "weaponId": "db",
+    "timeMs": 197750,
+    "author": "BFeather7",
+    "date": "2025-05-17",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1KyEhzbEJG",
+        "title": "【MHRS】双刀 烈祸刚缠兽 三无规则 3'17\"75"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxc0t9hf"
   }
 ];
