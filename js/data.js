@@ -13263,5 +13263,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxc0t9hf"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX9",
+    "rule": "sanyou",
+    "monsterId": "m57",
+    "weaponId": "db",
+    "timeMs": 206590,
+    "author": "BFeather7",
+    "date": "2026-11-06",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1T9xv65E78",
+        "title": "【MHRS/生庆】双刀 特别探究：怪异克服天彗龙 新炼三无 3'26''59"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxc0ts0z"
   }
 ];
