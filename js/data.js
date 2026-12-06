@@ -13305,5 +13305,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxc0txhg"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX4",
+    "rule": "sanyou",
+    "monsterId": "m25",
+    "weaponId": "db",
+    "timeMs": 383940,
+    "author": "BFeather7",
+    "date": "2026-11-29",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1ft1LzMEbR",
+        "title": "【合气劫血】双刀 特别探究：刚缠兽 新炼三无 6'23\"94"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxc0u676"
   }
 ];
