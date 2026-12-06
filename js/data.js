@@ -13284,5 +13284,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxc0ts0z"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX4",
+    "rule": "sanyou",
+    "monsterId": "m30",
+    "weaponId": "db",
+    "timeMs": 319470,
+    "author": "BFeather7",
+    "date": "2026-11-25",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1fJ1FzbEno",
+        "title": "【MHRS】双刀 特别探究：雪鬼兽 新炼三无 5'19\"47"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxc0txhg"
   }
 ];
