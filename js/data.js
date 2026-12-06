@@ -13326,5 +13326,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxc0u676"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX4",
+    "rule": "sanyou",
+    "monsterId": "m26",
+    "weaponId": "db",
+    "timeMs": 298140,
+    "author": "BFeather7",
+    "date": "2026-12-05",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1bvkezvEr4",
+        "title": "【合气劫血】双刀 特别探究：冰牙龙 新炼三无 4'58\"14"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxc0ubpm"
   }
 ];
