@@ -13347,5 +13347,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxc0ubpm"
+  },
+  {
+    "questType": "anomaly300",
+    "quest": null,
+    "exStar": "EX5",
+    "rule": "sanyou",
+    "monsterId": "m36",
+    "weaponId": "sns",
+    "timeMs": 405990,
+    "author": "咩咩羊袭",
+    "date": "2026-12-08",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1euCFzEE2K",
+        "title": "【MHRS】片手剑 Lv300雷狼龙 6分45秒 三无规则"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxfqoed5"
   }
 ];
