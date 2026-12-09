@@ -12013,7 +12013,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smube7zo8"
   },
   {
@@ -12035,7 +12034,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smubfmhfs"
   },
   {
@@ -12057,7 +12055,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smubfmmqg"
   },
   {
@@ -12226,7 +12223,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smue6x80t"
   },
   {
@@ -12248,7 +12244,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smue6xeih"
   },
   {
@@ -12270,7 +12265,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smue6xm2d"
   },
   {
@@ -12292,7 +12286,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smue6yhf6"
   },
   {
@@ -12314,7 +12307,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smue6ypqk"
   },
   {
@@ -12336,7 +12328,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smue6ywe9"
   },
   {
@@ -12379,7 +12370,6 @@ window.MHRS_RECORDS = [
     ],
     "platform": "steam",
     "note": "",
-    "fiveCat": true,
     "id": "smueam5w8"
   },
   {

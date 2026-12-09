@@ -580,8 +580,7 @@
           return;
         }
         var best = bestOf(recs);
-        var inner = '<div class="line1"><span class="' + tmCls(best.rule) + '">' + fmtTime(best.timeMs) + '</span>' +
-          (best.fiveCat ? '<span class="five-warn" title="' + esc(FIVECAT_TIP) + '">!</span>' : '') + '</div>';
+        var inner = '<div class="line1"><span class="' + tmCls(best.rule) + '">' + fmtTime(best.timeMs) + '</span></div>';
         inner += '<div class="line2"><span class="mxauthor pa" data-p="' + esc(best.author) + '" title="查看该玩家全部成绩">' + esc(best.author) + '</span></div>';
         html += '<div class="mx-cell" data-mid="' + it.monster.id + '" data-quest="' +
           (it.kind === 'raging' ? it.quest.id : '') + '" data-wid="' + w.id + '">' + inner + '</div>';
@@ -768,8 +767,6 @@
       r.weaponId === rec.weaponId &&
       r.rule === rec.rule;
   }
-  /* 5猫任务（5 次力尽倒下的怪异探究任务）说明文案 */
-  var FIVECAT_TIP = '该任务是 5 次力尽倒下的非法探究任务（不属于官方合法任务），不影响局内处理；视频日期在 2026年12月31日 之前的成绩暂时保留';
   function openEntry(ctx, editRec) {
     var m = mById[ctx.mid], w = wById[ctx.wid];
     if (!m || !w) return;
@@ -834,15 +831,6 @@
       $('eMsg').textContent = '提示：投稿后端未启用（部署见 workers/DEPLOY.md），此直录入口需要 GitHub 令牌。';
       $('eMsg').style.color = 'var(--text-dim)';
     }
-    /* 5猫任务：只有怪异探究 Lv300 / 特别探究 需要问（烈祸袭来是官方任务） */
-    var fcSel = $('eFiveCat');
-    if (fcSel) {
-      fcSel.value = editRec ? (editRec.fiveCat ? '1' : '0') : '';
-      var showFc = qt !== 'raging';
-      if ($('eFiveCatRow')) $('eFiveCatRow').classList.toggle('hidden', !showFc);
-      if ($('eFiveCatLabel')) $('eFiveCatLabel').classList.toggle('hidden', !showFc);
-      if ($('eFiveCatNote')) $('eFiveCatNote').classList.toggle('hidden', !showFc);
-    }
     $('entryModal').classList.remove('hidden');
     $('eAuthor').focus();
   }
@@ -899,14 +887,6 @@
     };
     if (entryCtx.mode === 'edit') baseRec.id = entryCtx.id;
     else baseRec.id = 'r' + Date.now().toString(36);
-    /* 5猫任务标记（仅怪异探究赛道会出现该选择；必须手动选择） */
-    var fiveCatVal = $('eFiveCat') ? $('eFiveCat').value : '0';
-    if (qt !== 'raging' && fiveCatVal !== '0' && fiveCatVal !== '1') {
-      msg.textContent = '请选择是否为 5猫任务';
-      msg.style.color = 'var(--danger)';
-      return;
-    }
-    if (fiveCatVal === '1') baseRec.fiveCat = true;
     /* 查重：与现有记录完全一致时提示（管理员确认后仍可强制录入） */
     if (entryCtx.mode === 'add') {
       var dupRec = findDuplicate(baseRec);
@@ -1192,9 +1172,6 @@
       html += '<div class="cur-time ' + (current.rule === 'ta' ? 'ta' : current.rule === 'free' ? 'free' : '') + '">' + fmtTime(current.timeMs) + '</div>';
       html += '<div class="cur-meta">';
       html += '<span class="k">规则</span><span>' + esc(ruleLabel(current.rule)) + '</span>';
-      if (current.fiveCat) {
-        html += '<span class="k">任务</span><span class="tag five-tag" title="' + esc(FIVECAT_TIP) + '">5猫任务 !</span>';
-      }
       html += '<span class="k">作者</span><span class="pa" data-p="' + esc(current.author) + '" title="查看该玩家全部成绩">' + esc(current.author) + '</span>';
       html += '<span class="k">日期</span><span>' + esc(current.date) + '</span>';
       html += '<span class="k">平台</span><span>' + esc(platformLabel(current.platform)) + '</span>';
@@ -1226,7 +1203,7 @@
       history.forEach(function (r) {
         var open = expandedIds.has(r.id);
         html += '<div class="hrow' + (open ? ' open' : '') + '" data-id="' + esc(r.id) + '" role="button" tabindex="0">' +
-          '<span class="' + tmCls(r.rule) + '">' + fmtTime(r.timeMs) + (r.fiveCat ? '<span class="five-warn" title="' + esc(FIVECAT_TIP) + '">!</span>' : '') + '</span>' +
+          '<span class="' + tmCls(r.rule) + '">' + fmtTime(r.timeMs) + '</span>' +
           '<span class="h-author pa" data-p="' + esc(r.author) + '" title="查看该玩家全部成绩">' + esc(r.author) + '</span>' +
           '<span class="h-date">' + esc(r.date) + '</span>' +
           '<span class="h-arr">▶</span>' +
@@ -2023,15 +2000,6 @@
     var mv = $('sMonster').value;
     if (mv && submitMonsterIds.indexOf(resolveMonster(mv)) < 0) $('sMonster').value = '';
   }
-  /* 投稿弹窗：5猫任务行的显隐（仅怪异探究 Lv300 / 特别探究） */
-  function syncFiveCatRow() {
-    var qt = $('sQuestType') ? $('sQuestType').value : '';
-    var show = !!qt && qt !== 'raging';
-    if ($('sFiveCatRow')) $('sFiveCatRow').classList.toggle('hidden', !show);
-    if ($('sFiveCatLabel')) $('sFiveCatLabel').classList.toggle('hidden', !show);
-    if ($('sFiveCatNote')) $('sFiveCatNote').classList.toggle('hidden', !show);
-    if (!show && $('sFiveCat')) $('sFiveCat').value = '';
-  }
   function resolveMonster(v) {
     v = String(v || '').trim();
     if (mById[v]) return v;
@@ -2068,8 +2036,6 @@
       }
       $('sQuestType').value = 'special';
       refreshSubmitOptions();
-      syncFiveCatRow();
-      if ($('sFiveCat')) $('sFiveCat').value = '';
       $('sTaskSel').value = '';
       rebuildMonsterDl();
       $('sRule').value = '';
@@ -2080,7 +2046,6 @@
     $('submitModal').addEventListener('click', function (e) { if (e.target === $('submitModal')) $('submitModal').classList.add('hidden'); });
     $('sQuestType').addEventListener('change', function () {
       refreshSubmitOptions();
-      syncFiveCatRow();
       $('sTaskSel').value = '';
       rebuildMonsterDl();
     });
@@ -2118,8 +2083,6 @@
     $('sBv').value = '';
     $('sQuestType').value = qt;
     refreshSubmitOptions();
-    syncFiveCatRow();
-    if ($('sFiveCat')) $('sFiveCat').value = '';
     var filledTask = false;
     if (qt === 'raging') {
       if (q && $('sTaskSel').querySelector('option[value="' + q.id + '"]')) {
@@ -2167,7 +2130,6 @@
         if (questTypeSel.querySelector('option[value="' + info.questType + '"]')) {
           questTypeSel.value = info.questType;
           refreshSubmitOptions();
-          syncFiveCatRow();
           $('sTaskSel').value = '';
           if (info.task && $('sTaskSel').querySelector('option[value="' + info.task + '"]')) {
             $('sTaskSel').value = info.task;
@@ -2226,12 +2188,6 @@
     if (!author) { sMsg('请填写作者', false); return; }
     if (ms == null) { sMsg('用时格式不对（如 05\'02\'\'52）', false); return; }
     if (!date) { sMsg('日期格式不对（如 2026-9-6）', false); return; }
-    /* 5猫任务必须手动选择（仅怪异探究两种赛道） */
-    var fiveCatSel = $('sFiveCat') ? $('sFiveCat').value : '0';
-    if (qt !== 'raging' && fiveCatSel !== '0' && fiveCatSel !== '1') {
-      sMsg('请选择是否为 5猫任务', false);
-      return;
-    }
     /* 查重：网站上已有完全相同的成绩 → 不重复投稿 */
     var dupSub = findDuplicate({ questType: qt, quest: quest, exStar: ex, monsterId: mid, weaponId: wid, rule: rule, timeMs: ms, author: author, date: date });
     if (dupSub) {
@@ -2279,7 +2235,6 @@
       date: date,
       title: $('sTitle').value.trim(),
       bv: $('sBv').value.trim(),
-      fiveCat: fiveCatSel === '1',
       platform: $('sPlat').value || 'steam',
       website: $('sWebsite').value
     };
@@ -2344,7 +2299,6 @@
           '<div class="rv-item" data-id="' + esc(s.id) + '">' +
           '<div class="rv-top"><span class="rv-time">' + fmtTime(s.timeMs) + '</span>' +
           '<span class="tag rule-' + esc(s.rule) + '">' + esc(ruleLabel(s.rule)) + '</span>' +
-          (s.fiveCat ? '<span class="tag five-tag" title="' + esc(FIVECAT_TIP) + '">5猫 !</span>' : '') +
           '<span><b>' + esc(s.author) + '</b></span>' +
           '<span class="rv-meta">' + esc(task) + ' · ' + esc(m ? m.name : s.monsterId) + ' × ' + esc(w ? w.label : s.weaponId) + ' · ' + esc(s.date) + ' · ' + esc(platformLabel(s.platform)) + '</span></div>' +
           replaceTag +
@@ -2426,15 +2380,6 @@
     var mv = $('reMonster').value;
     if (mv && reMonsterIds.indexOf(resolveMonster(mv)) < 0) $('reMonster').value = '';
   }
-  /* 5猫行：烈祸是官方任务，不标 5猫；从烈祸切到探究类时要求重新选一次 */
-  function syncReFiveCat() {
-    var show = $('reQuestType').value !== 'raging';
-    $('reFiveCatRow').classList.toggle('hidden', !show);
-    $('reFiveCatLabel').classList.toggle('hidden', !show);
-    var v = $('reFiveCat').value;
-    if (!show) $('reFiveCat').value = '0';
-    else if (v !== '0' && v !== '1') $('reFiveCat').value = '';
-  }
   function openReviewEdit(draft) {
     if (!draft) { rvMsg('投稿数据已失效，请重新打开审核区', false); return; }
     reDraft = draft;
@@ -2444,7 +2389,7 @@
     var w = wById[draft.weaponId];
     $('reOrigin').textContent = '原投稿：' + fmtTime(draft.timeMs) + ' · ' + ruleLabel(draft.rule) + ' · ' +
       (draft.author || '') + ' · ' + (draft.date || '') + ' · ' + (m ? m.name : draft.monsterId) +
-      ' × ' + (w ? w.label : draft.weaponId) + (draft.fiveCat ? ' · 5猫' : '');
+      ' × ' + (w ? w.label : draft.weaponId);
     $('reQuestType').value = draft.questType || '';
     refreshReTaskOptions();
     $('reTaskSel').value = draft.questType === 'raging' ? (draft.quest || '') : (draft.exStar || '');
@@ -2455,8 +2400,6 @@
     $('reTime').value = fmtTime(draft.timeMs);
     $('reAuthor').value = draft.author || '';
     $('reDate').value = draft.date || '';
-    syncReFiveCat();
-    $('reFiveCat').value = draft.questType === 'raging' ? '0' : (draft.fiveCat ? '1' : '0');
     $('reBv').value = v ? (bvOf(v.url) || v.url || '') : '';
     $('reTitle').value = (v && v.title) || '';
     var plat = draft.platform === 'ps5' ? 'ps' : (draft.platform || 'steam');
@@ -2499,8 +2442,6 @@
     if (!author) { reMsg('请填写作者', false); return; }
     if (ms == null) { reMsg('用时格式不对（如 05\'02\'\'52）', false); return; }
     if (!date) { reMsg('日期格式不对（如 2026-9-6）', false); return; }
-    var fiveCat = $('reFiveCat').value;
-    if (qt !== 'raging' && fiveCat !== '0' && fiveCat !== '1') { reMsg('请选择是否为 5猫任务', false); return; }
     var payload = {
       questType: qt,
       quest: quest,
@@ -2513,7 +2454,6 @@
       date: date,
       title: $('reTitle').value.trim(),
       bv: $('reBv').value.trim(),
-      fiveCat: fiveCat === '1',
       platform: $('rePlat').value || 'steam'
     };
     var btn = $('reGo');
@@ -2676,7 +2616,7 @@
     fillSelect('reWeapon', CFG.weapons, '');
     fillSelect('reRule', CFG.rules, '— 请选择规则 —');
     fillSelect('rePlat', CFG.platforms, '');
-    $('reQuestType').addEventListener('change', function () { refreshReTaskOptions(); syncReFiveCat(); });
+    $('reQuestType').addEventListener('change', function () { refreshReTaskOptions(); });
     $('reTaskSel').addEventListener('change', function () { refreshReMonsterDl(); });
     var reModal = $('rvEditModal');
     $('reClose').addEventListener('click', closeReviewEdit);

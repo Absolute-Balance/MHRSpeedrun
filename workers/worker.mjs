@@ -169,8 +169,6 @@ function validateSubmission(b) {
     platform: b.platform,
     note: ''
   };
-  /* 5猫任务标记（仅怪异探究 Lv300 / 特别探究 有效；烈祸袭来是官方任务） */
-  if (b.fiveCat === true || b.fiveCat === 'true' || b.fiveCat === 1) rec.fiveCat = true;
   return rec;
 }
 
