@@ -13442,5 +13442,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxlbuvb6"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX4",
+    "rule": "sanyou",
+    "monsterId": "m26",
+    "weaponId": "sa",
+    "timeMs": 355200,
+    "author": "時渡",
+    "date": "2026-12-08",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1avkfzkEjf",
+        "title": "【MHRS】斩斧 特别探究：冰牙龙 5分55秒 三无"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxlbv2mv"
   }
 ];
