@@ -13379,5 +13379,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxlbueap"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX5",
+    "rule": "sanyou",
+    "monsterId": "m39",
+    "weaponId": "sa",
+    "timeMs": 329070,
+    "author": "時渡",
+    "date": "2026-12-08",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1rSCbzCEHj",
+        "title": "【MHRS】斩斧 特别探究：轰龙 5分29秒 三无"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxlbujym"
   }
 ];
