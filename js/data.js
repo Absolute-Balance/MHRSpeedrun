@@ -13400,5 +13400,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxlbujym"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX6",
+    "rule": "sanyou",
+    "monsterId": "m43",
+    "weaponId": "sa",
+    "timeMs": 403890,
+    "author": "時渡",
+    "date": "2026-10-11",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV16Mp76gEeT",
+        "title": "【MHRS】斩斧 特别探究：爆鳞龙 6分43秒 三无"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxlbupdm"
   }
 ];
