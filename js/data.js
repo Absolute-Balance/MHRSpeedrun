@@ -13463,5 +13463,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxlbv2mv"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX4",
+    "rule": "sanyou",
+    "monsterId": "m25",
+    "weaponId": "sa",
+    "timeMs": 358280,
+    "author": "時渡",
+    "date": "2026-12-12",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV17sCdz1EJb",
+        "title": "【MHRS/5台达成】斩斧 特别探究：刚缠兽 5分58秒 三无"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxlbv85b"
   }
 ];
