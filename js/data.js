@@ -13484,5 +13484,26 @@ window.MHRS_RECORDS = [
     "platform": "steam",
     "note": "",
     "id": "smxlbv85b"
+  },
+  {
+    "questType": "special",
+    "quest": null,
+    "exStar": "EX4",
+    "rule": "sanyou",
+    "monsterId": "m29",
+    "weaponId": "db",
+    "timeMs": 450370,
+    "author": "BFeather7",
+    "date": "2026-12-12",
+    "videos": [
+      {
+        "site": "bilibili",
+        "url": "https://www.bilibili.com/video/BV1TFyNz9ERa",
+        "title": "【合气劫血】双刀 特别探究：妃蜘蛛 新炼三无 7'30\"37"
+      }
+    ],
+    "platform": "steam",
+    "note": "",
+    "id": "smxpjlbzs"
   }
 ];
